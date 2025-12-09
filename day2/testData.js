@@ -26,6 +26,11 @@ export default [
     ["1698522-1698528", 0], // contains no invalid IDs.
     ["446443-446449", 1], // has one invalid ID, 446446.
     ["38593856-38593862", 1], // has one invalid ID, 38593859.
+
+    ["565653-565659", 1], // now has one invalid ID, 565656.
+    ["824824821-824824827", 1], // now has one invalid ID, 824 824 824.
+    ["2121212118-2121212124", 1], // now has one invalid ID, 2121212121.]
 ]
+
 
 export const expectedResult = 1227775554;
