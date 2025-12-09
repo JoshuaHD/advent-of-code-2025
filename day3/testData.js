@@ -23,6 +23,8 @@ const data = `987654321111111
 234234234234278
 818181911112111`
 
+//const data = "818181911112111"
+
 export const expectedResult = 357
 
 export default data;
