@@ -13,12 +13,10 @@ const solve = (data) => {
 
         for (let i = 2; i < bankParts.length; i++) {
             let c = bankParts[i]
-            let max = Math.max(parseInt(`${a}${b}`), Math.max(`${a}${c}`), parseInt(`${b}${c}`)).toString();
+            let max = Math.max(parseInt(`${a}${b}`), Math.max(parseInt(`${a}${c}`), parseInt(`${b}${c}`))).toString();
             a = max[0]
             b = max[1]
         }
-
-
 
         solution += parseInt(`${a}${b}`);
     }
