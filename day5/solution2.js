@@ -3,7 +3,6 @@ import realData from "./realData.js";
 
 const solve = (data) => {
     let solution = 0;
-    let freshIds = {}
     let freshRanges = {}
 
     const [ranges, ids] = data.split(("\n\n"))
@@ -33,12 +32,8 @@ const solve = (data) => {
 
         if (curFrom > lastTo) { // if currentRange From is larger than the last range end push new range
             mergedRanges.push(currentRange)
-        } else if (curFrom <= lastTo && curTo >= lastTo) {
-            lastRange[1] = curTo
-        } else if (curFrom >= lastFrom && curTo <= lastTo) {
-            console.log("included", lastRange, currentRange)
         } else {
-            console.log("something not caught", lastRange, currentRange)
+            lastRange[1] = Math.max(lastTo, curTo);
         }
 
         return mergedRanges
@@ -47,16 +42,8 @@ const solve = (data) => {
     for (let r of mergedRanges) {
         const [from, to] = r;
 
-        for (let id of ids) {
-            id = parseInt(id)
-            if (id >= from && id <= to) {
-                freshIds[id] = id;
-                freshRanges[`${from}-${to}`] = to - from + 1
-            }
-        }
+        freshRanges[`${from}-${to}`] = to - from + 1
     }
-
-    // console.log({freshRanges}, Object.keys(freshIds).length)
 
     solution = 0
     Object.values(freshRanges).forEach(r => {
