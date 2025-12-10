@@ -19,40 +19,44 @@ const solve = (data) => {
 
     console.log({sortedRanges})
 
-    const mergedRanges = sortedRanges.reduce((prev, cur) => {
-        const [from, to] = cur;
+    const mergedRanges = sortedRanges.reduce((mergedRanges, currentRange) => {
+        const [curFrom, curTo] = currentRange;
 
-        if(prev.length === 0)
-            return [cur]
+        // if there is no first item just accept the current range
+        if (mergedRanges.length === 0)
+            return [currentRange]
 
-        const lastRange = prev[prev.length - 1]
+        const lastRange = mergedRanges[mergedRanges.length - 1]
 
-        if(lastRange[1] < cur[0] ){
-            prev.push(cur)
-        } else if (lastRange[1] >= cur[0] && lastRange[1] <= cur[1]) {
-            lastRange[1] = cur[1]
-        } else if (cur[0] >= lastRange[0] && cur[1] <= lastRange[1]) {
-            console.log("included", lastRange, cur)
+        let lastFrom = lastRange[0];
+        let lastTo = lastRange[1];
+
+        if (curFrom > lastTo) { // if currentRange From is larger than the last range end push new range
+            mergedRanges.push(currentRange)
+        } else if (curFrom <= lastTo && curTo >= lastTo) {
+            lastRange[1] = curTo
+        } else if (curFrom >= lastFrom && curTo <= lastTo) {
+            console.log("included", lastRange, currentRange)
         } else {
-            console.log("something not caught", lastRange, cur)
+            console.log("something not caught", lastRange, currentRange)
         }
 
-        return prev
+        return mergedRanges
     }, [])
 
-    for( let r of mergedRanges) {
+    for (let r of mergedRanges) {
         const [from, to] = r;
 
-        for(let id of ids){
+        for (let id of ids) {
             id = parseInt(id)
-            if(id >= from && id <= to) {
+            if (id >= from && id <= to) {
                 freshIds[id] = id;
                 freshRanges[`${from}-${to}`] = to - from + 1
             }
         }
     }
 
-    console.log({freshRanges}, Object.keys(freshIds).length )
+    // console.log({freshRanges}, Object.keys(freshIds).length)
 
     solution = 0
     Object.values(freshRanges).forEach(r => {
